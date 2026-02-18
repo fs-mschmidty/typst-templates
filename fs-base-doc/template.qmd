@@ -10,6 +10,7 @@ format:
   fs-base-doc-typst:
     b-font: "Newsweek"
     h-font: "Newsweek"
+    par-below: 1.8em
 ---
 
 ## Introduction
@@ -148,6 +149,8 @@ Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, tur
 ##### Heading 5
 
 ###### Heading 6
+
+####### Heading 7
 
 This template provides a solid foundation. You can modify:
 

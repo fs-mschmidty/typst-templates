@@ -25,7 +25,8 @@
   b-font: (),
   h-font: (),
   fontsize: 11pt,
-  leading: 0.975em,
+  leading: 0.875em,
+  par-below: 1.6em,
   sectionnumbering: none,
   toc: false,
   toc_title: none,
@@ -39,6 +40,7 @@
     numbering: "1",
   )
   set par(justify: true, leading: leading)
+  set block(below: par-below)
   set text(lang: lang, region: region, font: b-font, size: fontsize)
 
   if title != none {
@@ -107,10 +109,30 @@
   }
 
   // Level 2 (== Subtitle)
-  show heading.where(level: 2): set text(size: 1.1em)
-
+  show heading.where(level: 2): it => {
+    set text(size: 1.25em)
+    underline[#upper(it)]
+  }
   // Level 3 (=== Section)
-  show heading.where(level: 3): set text(size: 1em)
+  show heading.where(level: 3): it => {
+    set text(size: 1.5em)
+    it
+  }
+  show heading.where(level: 4): set text(size: 1.3em)
+  show heading.where(level: 5): set text(size: 1.1em)
+  show heading.where(level: 6): it => {
+    set text(size: 1em, fill: rgb("#666666"))
+    it
+  }
+  show heading.where(level: 7): it => {
+    set text(
+      size: 1em, 
+      fill: rgb("#666666"), 
+      weight: "regular", 
+      style: "italic"
+    )
+    underline(it)
+  }
 
   show figure.caption: set text(
     size: 0.85em, // 85% of normal text size
@@ -157,6 +179,22 @@
   // 2. HEADER ROW SPECIFIC STYLING
   //    Target the first row (y: 0) to make it bold and distinct
   show table.cell.where(y: 0): set text(weight: "bold")
+
+  // Figure configuration with closer spacing and bold labels
+  show figure.where(kind: image): it => {
+    align(center)[
+      #it.body
+      #v(-1em)  // Bring caption closer to figure
+      #it.caption
+    ]
+  }
+
+  // Make "Figure 1." bold in captions
+  show figure.caption: it => {
+    let supplement = if it.has("supplement") { it.supplement } else { "Figure" }
+    let number = it.counter.display(it.numbering)
+    [*#supplement #number.* #it.body]
+  }
 
   if cols == 1 {
     doc

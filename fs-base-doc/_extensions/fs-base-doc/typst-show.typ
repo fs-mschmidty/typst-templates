@@ -56,7 +56,10 @@ $if(fontsize)$
   fontsize: $fontsize$,
 $endif$
 $if(leading)$
-  leading: "$leading$",
+  leading: $leading$,
+$endif$
+$if(par-below)$
+  par-below: $par-below$,
 $endif$
 $if(section-numbering)$
   sectionnumbering: "$section-numbering$",
